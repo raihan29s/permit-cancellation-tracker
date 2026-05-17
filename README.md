@@ -155,22 +155,6 @@ Just leave the terminal running. For long-term stability on Linux/Mac, wrap in a
 ```bash
 pm2 start index.js --name "permit-checker"
 ```
-
-### Free Cloud (Pick One)
-- **Railway.app** — git push, set env vars in dashboard, auto-restart on errors
-- **Render.com** — free background worker, same setup
-- **Fly.io** — free tier sufficient for ~1000 polls/day
-- **Replit** — run Node.js 24/7 free (with some limits)
-
-### Paid VPS ($3-5/mo)
-- **DigitalOcean** — simple, reliable
-- **Linode** — slightly better performance
-- **Vultr** — good rates
-
-All can handle hundreds of division checks simultaneously with plenty to spare.
-
----
-
 ## Troubleshooting
 
 **"Cannot find module 'dotenv'"**
