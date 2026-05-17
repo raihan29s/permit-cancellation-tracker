@@ -1,0 +1,15 @@
+{
+  "name": "grandcanyon-permit-alerts",
+  "version": "1.0.0",
+  "description": "SMS alerts for Grand Canyon backcountry permit cancellations",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check-once": "node index.js --once"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "node-fetch": "^2.7.0",
+    "nodemailer": "^6.9.14"
+  }
+}
