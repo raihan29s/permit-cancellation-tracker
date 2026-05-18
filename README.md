@@ -1,6 +1,6 @@
-# Grand Canyon Permit Alert System
+# Grand Canyon Permit Cancellation Alert System
 
-Free, real-time alerts when backcountry permits become available on Recreation.gov. Choose your notification method: ntfy.sh or email (including SMS via email-to-text).
+Free, real-time alerts when cancelled backcountry permits become available on Recreation.gov. Choose your notification method: ntfy.sh or email (including SMS via email-to-text).
 
 ---
 
@@ -80,10 +80,7 @@ Copy `.env.example` to `.env` and edit the values. Add **at least one** of these
 # Install the ntfy app on iOS/Android, then subscribe to a unique topic
 NTFY_TOPIC=grandcanyon-alerts-abc123
 ```
-
-
-
-#### Option D: Email (Gmail SMTP)
+#### Option B: Email (Gmail SMTP)
 ```env
 # 1. Enable 2FA on your Google account
 # 2. myaccount.google.com → Security → App Passwords → create one
@@ -95,7 +92,7 @@ GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
 #   AT&T:     2125551234@txt.att.net
 #   T-Mobile: 2125551234@tmomail.net
 #   Sprint:   2125551234@messaging.sprintpcs.com
-ALERT_EMAIL=2125551234@vtext.com
+ALERT_EMAIL= 
 ```
 
 ### 5. Run
@@ -138,42 +135,12 @@ All channels are **optional and independent** — add as many as you want. The s
 
 ---
 
-## Tips
-
-- **Timing**: Permit cancellations spike **20-35 days before trip dates** when people lose refund eligibility
-- **Act fast**: Available spots get claimed within 1-2 minutes
-- **Polling**: 3 minutes is the default sweet spot (polite + responsive). Recreation.gov is fine with this.
-- **Dates**: A date with 0 spots doesn't mean it's gone forever — use `npm run check-once` to verify anytime
-- **Groups**: Different division IDs for small vs. large group sizes — add both if you have options
-
----
-
 ## Running 24/7
 
 ### On Your Computer
 Just leave the terminal running. For long-term stability on Linux/Mac, wrap in a process manager:
 ```bash
+npm install -g pm2
 pm2 start index.js --name "permit-checker"
+pm2 save
 ```
-## Troubleshooting
-
-**"Cannot find module 'dotenv'"**
-```bash
-npm install dotenv
-```
-
-**No alerts even after `npm run check-once` detects openings**
-- Check your `.env` file is in the project root
-- Make sure at least one channel (NTFY_TOPIC, ALERT_EMAIL, etc.) is configured
-- Run with credentials from the correct account
-- For Gmail: verify [App Passwords](https://myaccount.google.com/apppasswords) is turned on (needs 2FA)
-
-**"Fully booked" but I think there are spots**
-- Try `npm run check-once` to do a fresh poll
-- Verify your `divisionIds` match the ones in the lookup output
-- Check your `dateRange` isn't too restrictive
-
-**Want to check different dates/groups?**
-1. Edit `CONFIG.divisionIds` and/or `CONFIG.dateRange` in `index.js`
-2. Delete `state.json` (optional, but fresh baselines can help)
-3. Run `npm start` again
